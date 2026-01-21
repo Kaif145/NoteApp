@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome - Notes App</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-logo">📝 Notes App</a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="/login" class="nav-link">Login</a>
+          </li>
+          <li class="nav-item">
+            <a href="/register" class="nav-link btn btn-primary">Get Started</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="hero">
+        <h1>Welcome to Notes App</h1>
+        <p>Your personal note-taking assistant</p>
+        <p class="hero-subtitle">
+          Organize your thoughts, ideas, and tasks in one place
+        </p>
+        <div class="hero-buttons">
+          <a href="/register" class="btn btn-primary">Sign Up</a>
+          <a href="/login" class="btn btn-secondary">Login</a>
+          <form method="POST" action="/auth/demo" style="display: inline-block">
+            <button type="submit" class="btn btn-demo" style="margin: 0">
+              Try Demo
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <h3>📝 Easy to Use</h3>
+          <p>
+            Create, edit, and organize your notes with a simple and intuitive
+            interface
+          </p>
+        </div>
+        <div class="feature">
+          <h3>🏷️ Categorized</h3>
+          <p>Organize notes into categories: Personal, Work, Ideas, and Todo</p>
+        </div>
+        <div class="feature">
+          <h3>📌 Pin Important</h3>
+          <p>Pin your most important notes to keep them at the top</p>
+        </div>
+        <div class="feature">
+          <h3>🔒 Secure</h3>
+          <p>Your notes are securely stored with encrypted authentication</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2024 Notes App. All rights reserved.</p>
+    </footer>
+
+    <style>
+      .hero {
+        text-align: center;
+        color: white;
+        padding: 4rem 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .feature {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .feature p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .hero-buttons .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </body>
+</html>

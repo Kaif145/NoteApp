@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Notes App</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-logo">📝 Notes App</a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a href="/notes/new" class="nav-link btn btn-primary">+ New Note</a>
+          </li>
+          <li class="nav-item">
+            <a href="/auth/logout" class="nav-link">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="dashboard-header">
+        <h1>My Notes</h1>
+        <p>Manage your notes efficiently</p>
+      </div>
+
+      <% if (notes && notes.length > 0) { %>
+      <div class="notes-grid">
+        <% notes.forEach(note => { %>
+        <div class="note-card">
+          <div class="note-header">
+            <h3><%= note.title %></h3>
+            <div class="note-actions">
+              <button
+                class="pin-btn"
+                onclick="togglePin('<%= note._id %>')"
+                data-pinned="<%= note.isPinned %>"
+              >
+                <%= note.isPinned ? '📌' : '📍' %>
+              </button>
+            </div>
+          </div>
+          <p class="note-content"><%= note.content.substring(0, 100) %>...</p>
+          <p class="note-category"><%= note.category %></p>
+          <div class="note-footer">
+            <small><%= new Date(note.createdAt).toLocaleDateString() %></small>
+            <div class="note-buttons">
+              <a href="/notes/<%= note._id %>" class="btn btn-small">Edit</a>
+              <a href="/notes/<%= note._id %>/delete" class="btn btn-small btn-danger">Delete</a>
+            </div>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <div class="empty-state">
+        <p>No notes yet. <a href="/notes/new">Create your first note!</a></p>
+      </div>
+      <% } %>
+    </main>
+
+    <script>
+      function togglePin(noteId) {
+        fetch(`/notes/${noteId}/pin`, { method: 'POST' })
+          .then((response) => response.json())
+          .then((data) => {
+            location.reload();
+          })
+          .catch((error) => console.error('Error:', error));
+      }
+    </script>
+  </body>
+</html>

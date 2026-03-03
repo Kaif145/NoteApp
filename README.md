@@ -212,8 +212,8 @@ This project is licensed under the ISC License.
 
 ## Author
 
-Your Name
+Kaifur Rahaman
 
 ## Support
 
-For support, email your-email@example.com or open an issue in the repository.
+For support, email kaifur.rahaman.145@gamil.com or open an issue in the repository.
